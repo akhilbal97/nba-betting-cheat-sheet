@@ -1,0 +1,33 @@
+<a [routerLink]="['/games', game().id]" class="block no-underline text-inherit">
+  <mat-card class="game-card">
+    <mat-card-content>
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="matchup">
+          <div class="team-line away">
+            <span class="abbr">{{ game().awayTeam.abbreviation }}</span>
+            <span class="name">{{ game().awayTeam.city }} {{ game().awayTeam.name }}</span>
+            @if (game().awayScore !== null && game().awayScore !== undefined) {
+              <span class="score">{{ game().awayScore }}</span>
+            }
+          </div>
+          <div class="at-separator">&#64;</div>
+          <div class="team-line home">
+            <span class="abbr">{{ game().homeTeam.abbreviation }}</span>
+            <span class="name">{{ game().homeTeam.city }} {{ game().homeTeam.name }}</span>
+            @if (game().homeScore !== null && game().homeScore !== undefined) {
+              <span class="score">{{ game().homeScore }}</span>
+            }
+          </div>
+        </div>
+        <mat-chip-set>
+          <mat-chip [class]="statusClass(game().status)">{{ game().status }}</mat-chip>
+        </mat-chip-set>
+      </div>
+      <div class="meta">
+        <span>{{ game().scheduledAt | date: 'shortTime' }}</span>
+        <span class="dot">·</span>
+        <span>Tap for cheat sheet</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</a>

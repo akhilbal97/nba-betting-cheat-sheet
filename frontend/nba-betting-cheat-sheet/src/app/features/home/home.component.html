@@ -1,0 +1,40 @@
+<section class="home">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Today's Slate</p>
+      <h1>Today's Games</h1>
+      @if (displayDate()) {
+        <p class="subtitle">{{ displayDate() | date: 'fullDate' }} · Eastern Time</p>
+      }
+    </div>
+    <button mat-stroked-button type="button" (click)="loadGames()" [disabled]="loading()">
+      <mat-icon>refresh</mat-icon>
+      Refresh
+    </button>
+  </header>
+
+  @if (loading()) {
+    <div class="state-panel">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Loading today's matchups…</p>
+    </div>
+  } @else if (error()) {
+    <div class="state-panel error">
+      <mat-icon>cloud_off</mat-icon>
+      <p>{{ error() }}</p>
+      <button mat-flat-button color="primary" type="button" (click)="loadGames()">Try again</button>
+    </div>
+  } @else if (games().length === 0) {
+    <div class="state-panel empty">
+      <mat-icon>sports_basketball</mat-icon>
+      <h2>No games scheduled today</h2>
+      <p>Check back on game day, or sync data from the API admin endpoint.</p>
+    </div>
+  } @else {
+    <div class="games-grid">
+      @for (game of games(); track game.id) {
+        <app-game-card [game]="game" />
+      }
+    </div>
+  }
+</section>

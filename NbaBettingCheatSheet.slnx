@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NbaBettingCheatSheet.Api/NbaBettingCheatSheet.Api.csproj" />
+    <Project Path="src/NbaBettingCheatSheet.Application/NbaBettingCheatSheet.Application.csproj" />
+    <Project Path="src/NbaBettingCheatSheet.Domain/NbaBettingCheatSheet.Domain.csproj" />
+    <Project Path="src/NbaBettingCheatSheet.Infrastructure/NbaBettingCheatSheet.Infrastructure.csproj" />
+  </Folder>
+</Solution>

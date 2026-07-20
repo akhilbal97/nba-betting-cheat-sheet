@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  @apply bg-background text-zinc-100 antialiased;
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: #222633;
+  --mdc-snackbar-supporting-text-color: #f4f4f5;
+}
